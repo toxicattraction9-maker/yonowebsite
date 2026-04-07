@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Apps - Get Upto ₹567 Bonus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .top-banner {
+            width: 100%;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .top-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .tab {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #888;
+            color: #fff;
+        }
+        .tab.active {
+            background: #d40000;
+        }
+        .cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 6px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .card.hidden {
+            display: none;
+        }
+        .card-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            min-width: 30px;
+        }
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .card-info {
+            flex: 1;
+        }
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        .card-bonus {
+            color: #d40000;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .card-withdraw {
+            color: #00aa00;
+            font-size: 13px;
+        }
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(to bottom, #ff1a1a 0%, #cc0000 100%);
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            border: 2px solid #0033cc;
+            box-shadow: 0 4px 0 #001a66, 0 0 8px rgba(0,0,0,0.4);
+            transition: all 0.15s ease;
+        }
+        .download-btn .icon {
+            font-size: 18px;
+        }
+        .download-btn:hover {
+            background: linear-gradient(to bottom, #ff3333 0%, #990000 100%);
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #001a66, 0 0 6px rgba(0,0,0,0.4);
+        }
+        .download-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #001a66;
+        }
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 24px;
+            cursor: pointer;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 100;
+        }
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: #333;
+            border-radius: 2px;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 45px;
+            right: 15px;
+            background: #fff;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: none;
+            z-index: 99;
+        }
+        .dropdown-menu.show {
+            display: block;
+        }
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #f2f2f2;
+        }
+        .dropdown-menu a:last-child {
+            border-bottom: none;
+        }
+        .dropdown-menu a:hover {
+            background: #f2f2f2;
+            color: #d40000;
+        }
+        .footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+        .footer-section {
+            margin-bottom: 15px;
+        }
+        .footer-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ff6b6b;
+            margin-bottom: 8px;
+        }
+        .footer-text {
+            font-size: 12px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+        .footer-states {
+            font-size: 12px;
+            color: #ff6b6b;
+        }
+        .footer-warning {
+            font-size: 12px;
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+        .share-section {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #333;
+        }
+        .share-btn {
+            background: #d40000;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .share-btn:hover {
+            background: #b30000;
+        }
+        .telegram-float {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 56px;
+            height: 56px;
+            background: #0088cc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,136,204,0.4);
+            z-index: 1000;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+        }
+        .telegram-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,136,204,0.5);
+        }
+        .telegram-float svg {
+            width: 28px;
+            height: 28px;
+            fill: #fff;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://t.me/+qOxRSpYhaaU4ZTZl" class="telegram-float" target="_blank" rel="noopener" aria-label="Join Telegram Channel">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 0C5.374 0 0 5.374 0 12s5.374 12 12 12 12-5.374 12-12S18.626 0 12 0zm5.562 8.161c-.181 1.597-.982 5.028-1.377 6.529-.137.518-.41 1.112-.903 1.412l-.581.29c-.352.175-.618.319-.914.314-.296-.016-.595-.102-.852-.348l-.331-.331c-.759-.759-.934-.878-1.634-.683-.459.127-.991.242-1.584.242-.594 0-1.197-.123-1.743-.369l.372-.552c.319-.471.481-1.024.481-1.634 0-1.104-.881-2.011-2.544-2.544-.571 0-1.12.094-1.613.276-.278.103-.553.165-.845.164l-.263-.017c-1.023-.078-1.782-.523-2.254-1.319-.588-.989-.462-2.17.378-3.515l1.08-1.731c.284-.449.689-.727 1.137-.727.17 0 .345.028.509.088l.523.188c.272.099.549.164.836.164.297 0 .588-.073.858-.214l.378-.204c.417-.22.833-.461 1.378-.461.282 0 .616.112.987.462l1.372 1.292c.352.332.563.785.563 1.271 0 .188-.049.376-.137.544-.274.524-1.026.991-1.965.991-.296 0-.588-.067-.853-.187l-.467-.203c-.378-.165-.737-.31-1.048-.31l-.263.017c-.188.013-.378.094-.548.231l-1.026.821c.608.188 1.114.461 1.497.812.574.525.977 1.135 1.193 1.807.108.336.163.685.163 1.041 0 .244-.025.488-.074.727-.137.668-.471 1.296-1.001 1.845-.53.549-1.188.926-1.938 1.115l.263.016c.263.016.509.016.772-.025.527-.082 1.023-.262 1.465-.538l1.378-.858c.729-.458 1.242-1.003 1.518-1.608.138-.302.209-.622.209-.953 0-.378-.111-.745-.326-1.078l-.782-1.223c-.282-.441-.659-.775-1.113-.991l-.565-.27c-.244-.119-.482-.178-.728-.178z"/>
+        </svg>
+    </a>
+    <div class="container">
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="dropdown-menu" id="dropdownMenu">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Disclaimer</a>
+            <a href="https://t.me/+qOxRSpYhaaU4ZTZl" target="_blank">Join Telegram</a>
+        </div>
+        <div class="top-banner">
+            <img src="https://allyononewgame.com/wp-content/uploads/2025/07/GridArt_20250726_123822996.png" alt="Banner">
+        </div>
+        <div class="tabs">
+            <button class="tab active" data-filter="all">All Apps</button>
+            <button class="tab" data-filter="new">New Apps</button>
+        </div>
+        <div class="cards-container">
+            <div class="card" data-category="all">
+                <div class="card-number">1.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=1" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Ok Rummy</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹150</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="all">
+                <div class="card-number">2.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=2" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Rumble Rummy</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹51</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="all">
+                <div class="card-number">3.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=3" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Game Rummy</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹60</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="all">
+                <div class="card-number">4.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=4" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Spin 777</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹92</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="all">
+                <div class="card-number">5.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=5" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Jaiho 777</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹85</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="all">
+                <div class="card-number">6.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=6" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Club INR</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹85</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="all">
+                <div class="card-number">7.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=7" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Top Rummy</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹57</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="all">
+                <div class="card-number">8.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=8" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Rummy Ludo</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹41</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="all">
+                <div class="card-number">9.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=9" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">IND Rummy</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹76</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="all">
+                <div class="card-number">10.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=10" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Joy Rummy</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹51</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="all">
+                <div class="card-number">11.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=11" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Boss Rummy</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹51</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="all">
+                <div class="card-number">12.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=12" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">INR Rummy</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹58</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="new">
+                <div class="card-number">13.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=13" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Rani Slots</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹31</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="new">
+                <div class="card-number">14.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=14" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Goa Slots</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹86</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="new">
+                <div class="card-number">15.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=15" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Winzo Rummy</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹51</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="new">
+                <div class="card-number">16.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=16" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Spin 2x</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹41</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="new">
+                <div class="card-number">17.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=17" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Spin Crush</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹89</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="new">
+                <div class="card-number">18.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=18" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Share Slots</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹110</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="new">
+                <div class="card-number">19.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=19" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Yono 777</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹80</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="new">
+                <div class="card-number">20.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=20" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Gogo Rummy</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹60</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="new">
+                <div class="card-number">21.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=21" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Slots Spin</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹100</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="card" data-category="new">
+                <div class="card-number">22.</div>
+                <img class="card-icon" src="https://placehold.co/50x50/d40000/fff?text=22" alt="Icon">
+                <div class="card-info">
+                    <div class="card-title">Spin Winner</div>
+                    <div class="card-bonus">🎁 Bonus Upto ₹70</div>
+                    <div class="card-withdraw">💰 Min. Withdraw ₹100</div>
+                </div>
+                <a href="#" class="download-btn">
+                    <i class="fa fa-download"></i>
+                    Download
+                </a>
+            </div>
+            <div class="footer">
+                <div class="footer-section">
+                    <div class="footer-title">Disclaimer</div>
+                    <div class="footer-text">The apps listed on this website are third-party applications and are not affiliated with or endorsed by any specific gaming company. We do not operate or control these apps in any manner.</div>
+                </div>
+                <div class="footer-section">
+                    <div class="footer-title">Important Notice</div>
+                    <div class="footer-text">Rummy and similar games are restricted or banned in certain states. This service is not available for users from: <span class="footer-states">Andhra Pradesh, Sikkim, Nagaland, Assam, Arunachal Pradesh, Tamil Nadu, Odisha, Telangana</span></div>
+                </div>
+                <div class="footer-section">
+                    <div class="footer-warning">18+ WARNING</div>
+                    <div class="footer-text">This website is for users aged 18 years and above. Please play responsibly.</div>
+                </div>
+                <div class="share-section">
+                    <button class="share-btn" onclick="shareContent()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                            <polyline points="16 6 12 2 8 6"></polyline>
+                            <line x1="12" y1="2" x2="12" y2="15"></line>
+                        </svg>
+                        Share with Friends
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            const cards = document.querySelectorAll('.card');
+
+            function updateCardNumbers(filterValue) {
+                let counter = 1;
+                cards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    const numberEl = card.querySelector('.card-number');
+                    if (filterValue === 'all') {
+                        if (category === 'all' || category === 'new') {
+                            numberEl.textContent = counter + '.';
+                            counter++;
+                        }
+                    } else if (filterValue === 'new') {
+                        if (category === 'new') {
+                            numberEl.textContent = counter + '.';
+                            counter++;
+                        }
+                    }
+                });
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    const filterValue = this.getAttribute('data-filter');
+                    cards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filterValue === 'all') {
+                            card.classList.remove('hidden');
+                        } else if (filterValue === 'new') {
+                            if (category === 'new') {
+                                card.classList.remove('hidden');
+                            } else {
+                                card.classList.add('hidden');
+                            }
+                        }
+                    });
+                    updateCardNumbers(filterValue);
+                });
+            });
+
+            document.querySelectorAll('.download-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    alert('Downloading...');
+                });
+            });
+
+            updateCardNumbers('all');
+        });
+
+        function toggleMenu() {
+            const menu = document.getElementById('dropdownMenu');
+            menu.classList.toggle('show');
+        }
+
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('dropdownMenu');
+            const hamburger = document.querySelector('.hamburger');
+            if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+                menu.classList.remove('show');
+            }
+        });
+
+        function shareContent() {
+            const shareData = {
+                title: 'Download Apps - Get Upto ₹567 Bonus',
+                text: 'Check out these amazing rummy apps with bonus offers!',
+                url: window.location.href
+            };
+            
+            if (navigator.share) {
+                navigator.share(shareData)
+                    .then(() => console.log('Shared successfully'))
+                    .catch(err => console.log('Error sharing:', err));
+            } else {
+                navigator.clipboard.writeText(window.location.href)
+                    .then(() => alert('Link copied to clipboard! Share it with your friends.'))
+                    .catch(() => {
+                        const textArea = document.createElement('textarea');
+                        textArea.value = window.location.href;
+                        document.body.appendChild(textArea);
+                        textArea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(textArea);
+                        alert('Link copied to clipboard! Share it with your friends.');
+                    });
+            }
+        }
+    </script>
+</body>
+</html>
